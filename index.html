@@ -2731,29 +2731,54 @@ function handleChatKeyPress(e) {
   }
 }
 
+// === Metaფორა AI ჩატი — n8n webhook (Gemini + ცოდნის ბაზა) ===
+const METAFORA_CHAT_WEBHOOK = 'https://meticulous-oyster.pikapod.net/webhook/metafora-website-chat';
+let mtfSessionId = localStorage.getItem('mtf_sid');
+if (!mtfSessionId) { mtfSessionId = 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8); localStorage.setItem('mtf_sid', mtfSessionId); }
+
+function mtfEscapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function mtfFormatBot(s) { return mtfEscapeHtml(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>'); }
+
 function sendChatMessage() {
   const input = document.getElementById('chatbot-input');
   const text = input.value.trim();
   if (!text) return;
-  
-  appendMessage(text, 'user');
+  appendMessage(mtfEscapeHtml(text), 'user');
   input.value = '';
-  
-  setTimeout(() => {
-    const reply = getBotReply(text);
-    appendMessage(reply, 'bot');
-  }, 600);
+  mtfBotReply(text);
 }
 
 function sendQuickReply(text) {
-  appendMessage(text, 'user');
+  appendMessage(mtfEscapeHtml(text), 'user');
   const qr = document.querySelector('.quick-replies');
   if (qr) qr.style.display = 'none';
-  
-  setTimeout(() => {
-    const reply = getBotReply(text);
-    appendMessage(reply, 'bot');
-  }, 600);
+  mtfBotReply(text);
+}
+
+// უგზავნის შეტყობინებას n8n-ს და აბრუნებს AI პასუხს (typing ინდიკატორით)
+function mtfBotReply(text) {
+  const container = document.getElementById('chatbot-messages');
+  const typing = document.createElement('div');
+  typing.className = 'chat-message bot';
+  typing.innerHTML = '<div class="message-content">●●●</div>';
+  container.appendChild(typing);
+  container.scrollTop = container.scrollHeight;
+
+  fetch(METAFORA_CHAT_WEBHOOK, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: text, sessionId: mtfSessionId })
+  })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      const out = (d && d.output) ? d.output : 'ბოდიში, სცადე ხელახლა 🙏';
+      typing.innerHTML = '<div class="message-content">' + mtfFormatBot(out) + '</div>';
+      container.scrollTop = container.scrollHeight;
+    })
+    .catch(function () {
+      typing.innerHTML = '<div class="message-content">ბოდიში, კავშირი ვერ დამყარდა. დაგვირეკე: +995 597 08 08 38 📞</div>';
+      container.scrollTop = container.scrollHeight;
+    });
 }
 
 const PRICING_DB = {
