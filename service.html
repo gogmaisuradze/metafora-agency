@@ -2854,35 +2854,19 @@ window.addEventListener('click', (e) => {
     closeBookingModal();
   }
 });
-// Telegram Bot Configuration
-const TELEGRAM_BOT_TOKEN = '8606073233:AAGvL2wjOkTpa-2n8NcJxRQBFKt6OFD4GWE';
-if (urlParams.has('chat_id')) {
-  localStorage.setItem('telegram_chat_ids', urlParams.get('chat_id'));
-}
-const DEFAULT_CHAT_IDS = ['8674081072', '443575738'];
-let storedIds = localStorage.getItem('telegram_chat_ids');
-let TELEGRAM_CHAT_IDS = storedIds ? storedIds.split(',') : DEFAULT_CHAT_IDS;
+// ფორმების შეტყობინება — n8n-ის დაცული webhook-ით.
+// ბოტის ტოკენი საიტის კოდში აღარ ინახება (n8n credential-შია).
+const METAFORA_FORMS_WEBHOOK = 'https://meticulous-oyster.pikapod.net/webhook/metafora-forms';
 
 async function sendTelegramNotification(text) {
-  for (const chatId of TELEGRAM_CHAT_IDS) {
-    const trimmedId = chatId.trim();
-    if (!trimmedId) continue;
-    try {
-      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-      await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          chat_id: trimmedId,
-          text: text,
-          parse_mode: 'HTML'
-        })
-      });
-    } catch (error) {
-      console.error(`Error sending Telegram notification to ${trimmedId}:`, error);
-    }
+  try {
+    await fetch(METAFORA_FORMS_WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text })
+    });
+  } catch (error) {
+    console.error('Error sending form notification:', error);
   }
 }
 
