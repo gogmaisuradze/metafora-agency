@@ -2857,12 +2857,13 @@ window.addEventListener('click', (e) => {
 // ფორმების შეტყობინება — n8n-ის დაცული webhook-ით.
 // ბოტის ტოკენი საიტის კოდში აღარ ინახება (n8n credential-შია).
 const METAFORA_FORMS_WEBHOOK = 'https://meticulous-oyster.pikapod.net/webhook/metafora-forms';
+const METAFORA_FORMS_SECRET = 'UfJMBw2H4qRrU1e-K8VFVFDtA2LU21Ij';
 
 async function sendTelegramNotification(text) {
   try {
     await fetch(METAFORA_FORMS_WEBHOOK, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-notify-secret': METAFORA_FORMS_SECRET },
       body: JSON.stringify({ text: text })
     });
   } catch (error) {
