@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AI Sales Assistant — Metaფორა</title>
+<meta name="description" content="Connect your Facebook and Instagram Page and get an AI assistant that replies to customers 24/7 and takes orders."/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --acc:#E8521A;
+  --acc2:#FF6B35;
+  --bg:#FFFFFF;
+  --bg2:#F7F7FA;
+  --border:rgba(0,0,0,0.08);
+  --text:#0A0A0A;
+  --text2:#4A4A4F;
+  --text3:#8A8A8F;
+  --shadow-orange:0 12px 28px rgba(232,82,26,.35);
+  --shadow-orange-hover:0 18px 36px rgba(232,82,26,.5);
+  --shadow-light:0 12px 30px rgba(0,0,0,.06);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;}
+.wrap{max-width:560px;margin:0 auto;padding:40px 20px 64px;}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.02em;margin-bottom:48px;}
+.brand .dot{color:var(--acc);}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:20px;}
+.badge .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);}
+h1{font-size:clamp(28px,6vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-bottom:16px;}
+h1 .grad{background:linear-gradient(100deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.sub{font-size:17px;color:var(--text2);margin-bottom:32px;}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:28px;box-shadow:var(--shadow-light);}
+label{display:block;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:8px;}
+input[type=text]{width:100%;padding:14px 16px;font-size:16px;font-family:inherit;border:1.5px solid var(--border);border-radius:12px;background:var(--bg2);color:var(--text);outline:none;transition:border-color .15s,background .15s;}
+input[type=text]:focus{border-color:var(--acc);background:#fff;}
+.hint{font-size:12px;color:var(--text3);margin-top:7px;}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;padding:17px;font-size:17px;font-weight:700;font-family:inherit;color:#fff;background:linear-gradient(100deg,var(--acc),var(--acc2));border:none;border-radius:14px;cursor:pointer;box-shadow:var(--shadow-orange);transition:transform .15s,box-shadow .15s;}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-orange-hover);}
+.btn:active{transform:translateY(0);}
+.btn svg{width:22px;height:22px;flex:0 0 auto;}
+.feat{display:flex;flex-direction:column;gap:14px;margin-top:40px;}
+.feat .row{display:flex;gap:12px;align-items:flex-start;}
+.feat .ic{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:17px;}
+.feat .t{font-weight:700;font-size:15px;}
+.feat .d{font-size:14px;color:var(--text2);}
+.foot{margin-top:40px;font-size:12px;color:var(--text3);text-align:center;line-height:1.6;}
+.foot a{color:var(--text2);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Meta<span class="dot">ფ</span>ora<span style="color:var(--text3);font-weight:600;font-size:14px;margin-left:4px;">· AI</span></div>
+
+  <div class="badge"><span class="live"></span> 47+ pages already connected</div>
+  <h1>An AI <span class="grad">Sales Assistant</span> for your Page</h1>
+  <p class="sub">Connect your Facebook or Instagram Page — and the AI replies to your customers 24/7, understands voice messages, and takes orders automatically.</p>
+
+  <div class="card">
+    <label for="biz">Your business name</label>
+    <input type="text" id="biz" placeholder="e.g. My Shop" autocomplete="organization"/>
+    <div class="hint">So we know which Page is yours. Optional.</div>
+
+    <button class="btn" id="connectBtn" onclick="connect()">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+      Connect Facebook / Instagram
+    </button>
+  </div>
+
+  <div class="feat">
+    <div class="row"><div class="ic">⚡</div><div><div class="t">Replies in under a minute</div><div class="d">Day and night, weekends too — every message answered.</div></div></div>
+    <div class="row"><div class="ic">🎤</div><div><div class="t">Understands voice messages</div><div class="d">Listens to audio messages and replies in text.</div></div></div>
+    <div class="row"><div class="ic">🛒</div><div><div class="t">Takes orders</div><div class="d">Handles price, size and delivery — the order lands in your dashboard.</div></div></div>
+  </div>
+
+  <div class="foot">
+    By clicking Connect, you'll be taken to Facebook's secure page, where you choose your Page and grant access yourself.<br>
+    © Metaფორა Agency · <a href="/">Home</a>
+  </div>
+</div>
+
+<script>
+const APP_ID = '1808405383452974';
+const REDIRECT_URI = 'https://meticulous-oyster.pikapod.net/webhook/fb-connect-callback';
+const SCOPES = 'pages_show_list,pages_messaging,pages_manage_metadata,instagram_basic,instagram_manage_messages';
+
+function connect(){
+  const bizRaw = (document.getElementById('biz').value || '').trim();
+  const state = bizRaw ? encodeURIComponent(bizRaw) : ('page_' + Date.now());
+  const url = 'https://www.facebook.com/v21.0/dialog/oauth'
+    + '?client_id=' + APP_ID
+    + '&redirect_uri=' + encodeURIComponent(REDIRECT_URI)
+    + '&scope=' + encodeURIComponent(SCOPES)
+    + '&response_type=code'
+    + '&state=' + state;
+  window.location.href = url;
+}
+</script>
+</body>
+</html>
